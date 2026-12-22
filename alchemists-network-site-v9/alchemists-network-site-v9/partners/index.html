@@ -680,7 +680,6 @@ figure{margin:0}
 <div class="footer-note"><div>© <span>2026</span> Alchemists Network. All rights reserved.</div><div class="legal"><a href="#top">Partners</a><a href="https://www.alchemistsnetwork.com/privacy/">Privacy</a><a href="https://www.alchemistsnetwork.com/terms/">Terms</a><a href="https://www.alchemistsnetwork.com/legal-notice/">Legal notice</a></div></div>
 </div>
 </footer>
-<!-- GoHighLevel form helper: resizes the form to fit -->
 <script>const b=document.querySelector('.menu-button'), n=document.querySelector('.site-nav');function closeMenu(){n.classList.remove('is-open');b.setAttribute('aria-expanded','false')}b.addEventListener('click',()=>b.setAttribute('aria-expanded',String(n.classList.toggle('is-open'))));n.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('is-open')){closeMenu();b.focus()}});</script><script>
 (() => {
   const referrals = new URLSearchParams(window.location.search).getAll('ref');
@@ -688,7 +687,21 @@ figure{margin:0}
   if (referrals.length === 1 && /^AN[2-9A-HJKMNP-Z]{6}$/i.test(referrals[0])) {
     form.searchParams.set('referred_by', referrals[0].toUpperCase());
   }
-  document.querySelector('.application-form').src = form.href;
+  const frame = document.getElementById('partner-application-form');
+  // Use the widget's resize messages without its embed helper rewriting referral parameters.
+  const init = () => frame.contentWindow.postMessage(
+    `[iFrameSizer]${frame.id}:0:false:false:32:false:true:0:bodyOffset:null:null:0:false:child:scroll:false`, form.origin);
+  const sizeMessage = /^\[iFrameSizer\]partner-application-form:(\d{1,5}):\d{1,5}:(\w+)$/;
+  window.addEventListener('message', (event) => {
+    if (event.origin !== form.origin || event.source !== frame.contentWindow || typeof event.data !== 'string') return;
+    if (event.data === '[iFrameResizerChild]Ready') { init(); return; }
+    const size = sizeMessage.exec(event.data);
+    if (!size || !['init', 'resize', 'reset', 'mutationObserver', 'imageLoad', 'imageLoadFailed', 'interval', 'size', 'input', 'click', 'transitionend', 'animationend', 'orientationchange', 'readystatechange', 'print'].includes(size[2])) return;
+    const height = Number(size[1]);
+    if (height > 0 && height <= 20000) frame.style.height = `${height + 6}px`;
+  });
+  frame.addEventListener('load', init);
+  frame.src = form.href;
 })();
 </script></body>
 </html>
