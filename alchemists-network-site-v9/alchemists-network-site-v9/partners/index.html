@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="en-GB">
-<head><meta content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'none'; form-action 'none'; connect-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/><meta content="noindex, nofollow, noarchive" name="robots"/>
+<head><meta content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src https://api.leadconnectorhq.com; form-action 'none'; connect-src 'none'; base-uri 'none'" http-equiv="Content-Security-Policy"/><meta content="noindex, nofollow, noarchive" name="robots"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="en" http-equiv="content-language"/>
@@ -454,14 +454,20 @@ figure{margin:0}
     @media(max-width:600px){.rate-table th,.rate-table td{padding:11px 10px;font-size:.84rem}}
   
 
-/* Private review only. This page has no embedding, tracking or form submission. */
-.preview-banner{background:#37115b;color:#fff;text-align:center;padding:8px 14px;font-size:.82rem;font-weight:700;letter-spacing:.015em}.preview-banner span{padding:0 .25em}
 .rates>*{min-width:0}.preview-rate-cards{display:none}.preview-rate-card{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden}.preview-rate-card h3{font:750 .94rem Inter,system-ui,sans-serif;color:white;background:var(--purple);padding:12px 14px}.preview-rate-card dl{margin:0;padding:4px 14px}.preview-rate-card dl div{padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}.preview-rate-card dl div+div{border-top:1px solid var(--border)}.preview-rate-card dt{font-size:.9rem}.preview-rate-card dd{margin:0;color:var(--purple);font-weight:800;white-space:nowrap}.preview-signup{max-width:760px;margin:0 auto;padding:25px 28px;border:1px solid var(--border);border-radius:18px;background:var(--soft)}.preview-signup p{margin-top:10px;color:var(--muted)}.preview-signup a{font-weight:700;color:var(--purple);text-decoration:underline}.preview-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.preview-options span{color:var(--ink);border:1px solid var(--border);border-radius:20px;padding:6px 12px;font-size:.85rem;background:#fff}.section[id]{scroll-margin-top:0}
 @media(max-width:710px){.rate-table{display:none}.preview-rate-cards{display:grid;gap:10px}}
 @media(max-width:360px){.legal{gap:8px;flex-wrap:wrap}.path-card{padding:19px}.btn{white-space:normal;text-align:center}.preview-signup{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.preview-signup .btn-primary{color:white;text-decoration:none;margin-top:4px}</style>
+.preview-signup .btn-primary{color:white;text-decoration:none;margin-top:4px}
+/* Inline application uses the same brand palette and card treatment as the page. */
+.application-card{max-width:860px;margin-inline:auto;padding:clamp(16px,4vw,40px);background:linear-gradient(170deg,#fff 50%,#f7f1ff);border:1px solid var(--border);border-top:4px solid var(--purple);border-radius:24px;box-shadow:var(--shadow)}
+.application-card h2{margin-top:8px;margin-bottom:8px}
+.application-form-wrap{margin:20px 0 0;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.application-form{display:block;width:100%;height:950px;border:0;background:#fff}
+.application-compare{margin:16px 0 0!important}
+@media(max-width:600px){.application-card{padding:14px 12px;border-radius:18px}.application-form-wrap{margin-top:13px;border-radius:10px}.application-form{height:1140px}.application-card>p{line-height:1.48}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -478,11 +484,11 @@ figure{margin:0}
 <a href="https://www.alchemistsnetwork.com/#about">About</a>
 <a href="https://www.alchemistsnetwork.com/#interests">Members</a>
 <a aria-current="page" href="#top">Partners</a>
-<a class="btn btn-primary" data-test-application="" href="https://api.leadconnectorhq.com/widget/form/LqCv4OHaU56H75bnD2ZQ?notrack=true">Become a Partner</a>
+<a class="btn btn-primary" href="#signup">Become a Partner</a>
 </nav>
 </div>
 </header>
-<main id="top"><aside aria-label="Test status" class="preview-banner">Test page for invited participants only</aside>
+<main id="top">
 <!-- 1. HERO -->
 <section class="hero">
 <div class="container hero-grid">
@@ -604,8 +610,22 @@ figure{margin:0}
 </div>
 </div>
 </section>
-<!-- 3. SIGN-UP (hidden until a "Become ..." button is clicked) -->
-<section aria-labelledby="signup-title" class="section" id="signup"><div class="container"><div class="preview-signup"><span class="eyebrow">Application test</span><h2 id="signup-title">Apply as an Affiliate or Partner</h2><p>Please open the form only if you were invited to take part in this test. You can choose Affiliate, Partner, or both on the form.</p><p><a class="btn btn-primary" data-test-application="" href="https://api.leadconnectorhq.com/widget/form/LqCv4OHaU56H75bnD2ZQ?notrack=true">Open the test application</a></p><p><a href="#paths">Compare the two paths again</a></p></div></div></section>
+<!-- 3. APPLICATION -->
+<section aria-labelledby="signup-title" class="section" id="signup">
+  <div class="container">
+    <div class="preview-signup application-card">
+      <span class="eyebrow">Application</span>
+      <h2 id="signup-title">Apply as an Affiliate or Partner</h2>
+      <p>Choose Affiliate, Partner, or both. After you apply, we'll email you the agreement to review and sign.</p>
+      <div class="application-form-wrap">
+        <iframe id="partner-application-form" class="application-form" title="Alchemists Network Affiliate and Partner application"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <noscript><p>Enable JavaScript to use the application form.</p></noscript>
+      <p class="application-compare"><a href="#paths">Compare the two paths again</a></p>
+    </div>
+  </div>
+</section>
 <!-- 4. HOW IT WORKS -->
 <section class="section" id="how">
 <div class="container">
@@ -613,7 +633,7 @@ figure{margin:0}
 <div class="steps steps-4">
 <article class="step"><div class="step-num">1</div><h3>Choose</h3><p>Choose <strong>Affiliate, Partner or both</strong>, after reading the key terms.</p></article>
 <article class="step"><div class="step-num">2</div><h3>Sign</h3><p>Sign <strong>one simple agreement</strong> online. It takes a couple of minutes.</p></article>
-<article class="step"><div class="step-num">3</div><h3>Get set up</h3><p><strong>Affiliates</strong> receive a unique link by email as soon as they sign. <strong>Partners</strong> are guided through their setup.</p></article>
+<article class="step"><div class="step-num">3</div><h3>Get set up</h3><p><strong>Partners</strong> receive setup instructions by email after signing.</p></article>
 <article class="step"><div class="step-num">4</div><h3>Go live</h3><p>Affiliates share their link and receive a <strong>monthly statement</strong> of referral sales. Partners are <strong>promoted to our members</strong>.</p></article>
 </div>
 <div class="video-note">
@@ -649,7 +669,7 @@ figure{margin:0}
 <h2>Ready when you are.</h2>
 <p>Choose your path. <strong>You stay a member either way.</strong></p>
 <div class="final-actions"><a class="btn btn-primary" href="#signup">Become an Affiliate</a><a class="btn btn-secondary" href="#signup">Become a Partner</a></div>
-<p class="terms-line">Submitting the test application does not sign or automatically send an agreement.</p>
+<p class="terms-line">Submitting the application does not sign the agreement.</p>
 </div>
 </div>
 </section>
@@ -664,13 +684,11 @@ figure{margin:0}
 <script>const b=document.querySelector('.menu-button'), n=document.querySelector('.site-nav');function closeMenu(){n.classList.remove('is-open');b.setAttribute('aria-expanded','false')}b.addEventListener('click',()=>b.setAttribute('aria-expanded',String(n.classList.toggle('is-open'))));n.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('is-open')){closeMenu();b.focus()}});</script><script>
 (() => {
   const referrals = new URLSearchParams(window.location.search).getAll('ref');
-  if (referrals.length !== 1 || !/^AN[2-9A-HJKMNP-Z]{6}$/i.test(referrals[0])) return;
-  const code = referrals[0].toUpperCase();
-  for (const link of document.querySelectorAll('a[data-test-application]')) {
-    const form = new URL(link.href);
-    form.searchParams.set('referred_by', code);
-    link.href = form.href;
+  const form = new URL('https://api.leadconnectorhq.com/widget/form/LqCv4OHaU56H75bnD2ZQ?notrack=true');
+  if (referrals.length === 1 && /^AN[2-9A-HJKMNP-Z]{6}$/i.test(referrals[0])) {
+    form.searchParams.set('referred_by', referrals[0].toUpperCase());
   }
+  document.querySelector('.application-form').src = form.href;
 })();
 </script></body>
 </html>
